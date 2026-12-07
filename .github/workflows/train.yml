@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "dataset3/**"
+      - "dataset4/**"
       - "train_cnn.py"
 
 jobs:
@@ -27,11 +27,11 @@ jobs:
 
       - name: Dataset summary
         run: |
-          echo "样本数: $(wc -l < dataset3/meta.jsonl)"
-          du -sh dataset3
+          echo "样本数: $(wc -l < dataset4/meta.jsonl)"
+          du -sh dataset4
 
       - name: Train
-        run: python train_cnn.py --data dataset3 --epochs 120 --out runs
+        run: python train_cnn.py --data dataset4 --epochs 120 --out runs
 
       - name: Show CV result
         run: cat runs/cv_results.json || true
