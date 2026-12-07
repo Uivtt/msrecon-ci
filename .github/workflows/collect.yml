@@ -1,0 +1,72 @@
+name: collect-captcha
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "本次采集对数"
+        default: "600"
+      gap:
+        description: "刷新间隔下限（秒）"
+        default: "5.0"
+      hours:
+        description: "最长运行小时（上限 4.8）"
+        default: "4.8"
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install playwright requests
+          python -m playwright install --with-deps chromium
+
+      - name: Connectivity precheck
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 \
+            -A "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36" \
+            https://modelscope.ai/register || echo 000)
+          echo "register -> $code"
+          [ "$code" = "200" ] || { echo "::error::站点不可达 $code"; exit 1; }
+          cdn=$(curl -s -o /dev/null -w '%{http_code}' -m 25 \
+            https://static-captcha-sgp.aliyuncs.com/ || echo 000)
+          echo "captcha-cdn -> $cdn"
+
+      - name: Collect
+        env:
+          COLLECT_DEADLINE_H: ${{ github.event.inputs.hours }}
+        run: |
+          python -u collect_long.py \
+            ${{ github.event.inputs.target }} \
+            ${{ github.event.inputs.gap }}
+
+      - name: Stats
+        if: always()
+        run: |
+          echo "bg=$(ls raw/bg 2>/dev/null | wc -l) pz=$(ls raw/pz 2>/dev/null | wc -l)"
+          du -sh raw 2>/dev/null || true
+          ls -la raw 2>/dev/null | head
+
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p raw
+          tar -czf captcha-raw.tar.gz raw
+          ls -la captcha-raw.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captcha-raw
+          path: captcha-raw.tar.gz
+          retention-days: 3
+          compression-level: 0

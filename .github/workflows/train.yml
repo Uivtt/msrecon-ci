@@ -1,0 +1,45 @@
+name: train-gap-cnn
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "dataset3/**"
+      - "train_cnn.py"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps (CPU torch)
+        run: |
+          pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install opencv-python-headless numpy
+
+      - name: Dataset summary
+        run: |
+          echo "样本数: $(wc -l < dataset3/meta.jsonl)"
+          du -sh dataset3
+
+      - name: Train
+        run: python train_cnn.py --data dataset3 --epochs 120 --out runs
+
+      - name: Show CV result
+        run: cat runs/cv_results.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cnn-run
+          path: |
+            runs/
+          retention-days: 14

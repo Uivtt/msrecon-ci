@@ -1,0 +1,4 @@
+raw/
+runs/
+*.tar.gz
+__pycache__/

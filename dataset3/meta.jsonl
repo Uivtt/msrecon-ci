@@ -1,0 +1,12 @@
+{"x": 130, "y": 154, "w": 43, "h": 38, "sse": 207.5, "mae": 0.0728, "exact": false, "id": "04b507c9a5ac", "ok": true, "overlap": 1.0, "recon_err": 0.0728, "px_off": [0, 154]}
+{"x": 145, "y": 192, "w": 10, "h": 13, "sse": 33.9, "mae": 0.1464, "exact": false, "id": "09de31a80e63", "ok": true, "overlap": 1.0, "recon_err": 0.1464, "px_off": [0, 192]}
+{"x": 129, "y": 195, "w": 24, "h": 15, "sse": 57.0, "mae": 0.1056, "exact": false, "id": "0f528a699855", "ok": true, "overlap": 1.0, "recon_err": 0.1056, "px_off": [0, 195]}
+{"x": 242, "y": 191, "w": 11, "h": 15, "sse": 27.1, "mae": 0.1237, "exact": false, "id": "1df800c5f617", "ok": true, "overlap": 1.0, "recon_err": 0.1237, "px_off": [0, 191]}
+{"x": 13, "y": 212, "w": 43, "h": 32, "sse": 0.0, "mae": 0.0, "exact": true, "id": "2f7a1b6ad965", "ok": true, "overlap": 1.0, "recon_err": 0.0, "px_off": [0, 212]}
+{"x": 94, "y": 118, "w": 21, "h": 53, "sse": 0.0, "mae": 0.0, "exact": true, "id": "3a7c34ee15aa", "ok": true, "overlap": 1.0, "recon_err": 0.0, "px_off": [0, 118]}
+{"x": 201, "y": 173, "w": 26, "h": 60, "sse": 114.8, "mae": 0.0356, "exact": true, "id": "3db339151cad", "ok": true, "overlap": 1.0, "recon_err": 0.0356, "px_off": [0, 173]}
+{"x": 202, "y": 110, "w": 14, "h": 53, "sse": 161.0, "mae": 0.1128, "exact": false, "id": "3e93a5fce883", "ok": true, "overlap": 1.0, "recon_err": 0.1128, "px_off": [0, 110]}
+{"x": 160, "y": 156, "w": 39, "h": 64, "sse": 164.8, "mae": 0.0511, "exact": false, "id": "4e3113ed507f", "ok": true, "overlap": 1.0, "recon_err": 0.0511, "px_off": [0, 156]}
+{"x": 105, "y": 102, "w": 126, "h": 74, "sse": 400.7, "mae": 0.0314, "exact": true, "id": "5a9b1849a896", "ok": true, "overlap": 1.0, "recon_err": 0.0314, "px_off": [0, 102]}
+{"x": 175, "y": 121, "w": 95, "h": 73, "sse": 311.8, "mae": 0.0345, "exact": true, "id": "5dbf338556a4", "ok": true, "overlap": 1.0, "recon_err": 0.0345, "px_off": [0, 121]}
+{"x": 108, "y": 127, "w": 91, "h": 71, "sse": 344.2, "mae": 0.037, "exact": true, "id": "5eaeed1fe043", "ok": true, "overlap": 1.0, "recon_err": 0.037, "px_off": [0, 127]}
