@@ -1,0 +1,49 @@
+name: sift-cluster
+
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "分片数"
+        default: "8"
+
+jobs:
+  cluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install opencv-python-headless numpy
+
+      - name: Download dataset
+        run: |
+          gh release download data-v1 -R ${{ github.repository }} \
+            -p "captcha-bg.tar.gz" -O /tmp/data.tar.gz --clobber
+          mkdir -p /tmp/data && tar xzf /tmp/data.tar.gz -C /tmp/data
+          ls /tmp/data/raw/bg | wc -l
+
+      - name: SIFT shard ${{ matrix.shard }}
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: "8"
+        run: |
+          python cluster_shard.py /tmp/data/raw/bg /tmp/out \
+            --shard $SHARD --total $TOTAL
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edges-${{ matrix.shard }}
+          path: /tmp/out/
+          retention-days: 7
+          if-no-files-found: warn
