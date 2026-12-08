@@ -28,7 +28,7 @@ jobs:
       - name: Download dataset
         run: |
           gh release download data-v1 -R ${{ github.repository }} \
-            -p "captcha-bg.tar.gz" -O /tmp/data.tar.gz --clobber
+            -p "raw-rest.tar.gz" -O /tmp/data.tar.gz --clobber
           mkdir -p /tmp/data && tar xzf /tmp/data.tar.gz -C /tmp/data
           ls /tmp/data/raw/bg | wc -l
 
